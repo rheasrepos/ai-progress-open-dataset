@@ -1,6 +1,6 @@
 # Related work: a meta-analysis
 
-Surveyed 2026-10-23 and 2026-11-13. The question: does an open, contributable dataset that joins
+Surveyed 2026-10-23, 2026-11-13 and 2026-12-16. The question: does an open, contributable dataset that joins
 **training compute**, **release date**, and **capability** already exist? Each source below is scored
 on the same dimensions, so the gaps are comparable.
 
@@ -14,6 +14,13 @@ on the same dimensions, so the gaps are comparable.
 | [PwC archive on Hugging Face](https://huggingface.co/pwc-archive) (`evaluation-tables`) | task → dataset → SOTA rows with metrics and code links | no | yes, frozen at 2025 | none (archive) | parquet, CC-BY-SA 4.0 | frozen |
 | PwC revival (Niels Rogge, [AI Weekly](https://aiweekly.co/alerts/hugging-face-revives-paperswithcode-benchmark-tracker)) | SOTA tracking + paper-to-code | unknown | yes | unknown | unknown | announced, no release date; personal project |
 | Open LLM Leaderboard (Hugging Face) | model × eval run | no | yes, LMs only | submit a model to be evaluated | HF datasets (`open-llm-leaderboard-old/*`) | retired |
+| [Arena leaderboard dataset](https://arena.ai/blog/arena-leaderboard-dataset/) ([HF](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)) | model × arena × publish date; 14 subsets over 10 arenas, "latest" and "full" history splits | no | yes, human-preference ratings from May 2023 | none (votes only) | HF dataset; license not stated in the release post | active, released 2026-04-02 |
+| [Artificial Analysis data API](https://artificialanalysis.ai/data-api) | model (+ provider for price and speed) | no | yes: Intelligence, Openness and Multilingual indexes plus ~11 benchmarks; release dates and parameter counts | none | free tier of 100 requests/day, "internal use only with attribution", **no redistribution** | active |
+| [METR time horizons](https://metr.org/time-horizons/) ([runs on GitHub](https://github.com/METR/eval-analysis-public)) | model × task run (`runs.jsonl`); fitted p50/p80 horizons | no | yes, non-saturating by design (task length in human minutes) | PRs possible, no contribution guide | GitHub, license not named on the repo page; chart data downloadable as JSON | active; [2026-11-20 update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/): horizons up to 27 h, doubling about every 3.6 months |
+| [Stanford HELM raw results](https://crfm-helm.readthedocs.io/en/latest/downloading_raw_results/) | model × scenario run across 13 projects (Capabilities, Lite, Safety, MedHELM, VHELM, …) | no | yes, broad | open framework; models submitted for evaluation | public GCS bucket `crfm-helm-public`, no login; license not stated | active |
+| [LifeArchitect Models Table](https://lifearchitect.ai/models-table-methodology/) | model (800 to 1,000+; the page gives both) | partly: parameters and tokens; "full compute" only in the paid Pro tier | partly: GPQA and HLE columns | none; one maintainer, entered by hand | public table plus paid institutional tier; license not stated | active, methodology updated 2026-06-18 |
+| [OpenCompass / CompassRank](https://github.com/open-compass/opencompass) | model × 100+ datasets | no | yes | email a model to be evaluated | open-source framework; downloadable leaderboard results not stated | active |
+| [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) | report figures (countries, compute infrastructure, Arena scores) | not per model on the report page | yes, aggregated | none | public Google Drive folder linked from the report page; format and license not stated | annual |
 
 ## What the comparison shows
 
@@ -28,6 +35,11 @@ on the same dimensions, so the gaps are comparable.
    (from our import). Only Epoch records bounds at all.
 5. **Benchmark saturation is handled by one composite.** ECI is the only non-saturating capability measure
    found, and it's language-only and Epoch-specific.
+6. **The 2026-12-16 check didn't change finding 2.** Of the seven trackers added that day, none records training
+   compute next to capability. METR time horizons are a second non-saturating measure besides ECI, and the only one
+   with raw runs on GitHub.
+7. **Not every open-looking source can be imported.** Artificial Analysis forbids redistribution on its free tier,
+   so it is linked, not imported. Arena, HELM and METR don't state a license on the pages checked.
 
 ## Implications for this repo
 
@@ -37,6 +49,9 @@ on the same dimensions, so the gaps are comparable.
       This targets the 737 unmatched rows.
 - [ ] Keep the GitHub-CSV-first design (finding 3).
 - [ ] Make "fill in a compute estimation method" a first contribution task (finding 4).
+- [ ] Check the METR repo's LICENSE, then import p50 time horizons into `evals.csv` (finding 6).
+- [ ] Check the Arena dataset card's license before importing any ratings (finding 7).
+- [ ] Re-run the Epoch import: `models.csv` ends at 2026-10-17, and METR's 2026-11-20 update already measures GPT-6 Astra.
 
 ## Does anyone track whether a model is used? (surveyed 2026-11-16)
 
@@ -76,4 +91,4 @@ What it shows: **no tracker checked records deployment as a measured field.** Ep
 
 ## Not yet checked
 
-LMArena, Artificial Analysis, OpenCompass, Stanford HELM, Stanford AI Index data, LifeArchitect's models table.
+All six earlier items were checked on 2026-12-16 (see the Sources table).
