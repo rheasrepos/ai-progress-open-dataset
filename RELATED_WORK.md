@@ -1,6 +1,6 @@
 # Related work: a meta-analysis
 
-Surveyed 2026-10-23, 2026-11-13 and 2026-12-16. The question: does an open, contributable dataset that joins
+Surveyed 2026-10-23, 2026-11-13, 2026-12-16 and 2026-12-18. The question: does an open, contributable dataset that joins
 **training compute**, **release date**, and **capability** already exist? Each source below is scored
 on the same dimensions, so the gaps are comparable.
 
@@ -21,6 +21,8 @@ on the same dimensions, so the gaps are comparable.
 | [LifeArchitect Models Table](https://lifearchitect.ai/models-table-methodology/) | model (800 to 1,000+; the page gives both) | partly: parameters and tokens; "full compute" only in the paid Pro tier | partly: GPQA and HLE columns | none; one maintainer, entered by hand | public table plus paid institutional tier; license not stated | active, methodology updated 2026-06-18 |
 | [OpenCompass / CompassRank](https://github.com/open-compass/opencompass) | model × 100+ datasets | no | yes | email a model to be evaluated | open-source framework; downloadable leaderboard results not stated | active |
 | [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) | report figures (countries, compute infrastructure, Arena scores) | not per model on the report page | yes, aggregated | none | public Google Drive folder linked from the report page; format and license not stated | annual |
+| [The Durability Curve](https://durabilitycurve.com/chart) | flagship model (main models from ten labs), with what changed and API prices | no | no | none | says CSV and JSON, no download links found; **no license stated**, so link only, don't import | active, data through 2026-12-15 |
+| [PromptZone AI model releases](https://promptzone.com/ai-model-releases) | model release (dates are first public API availability, mostly via OpenRouter) | no | no | none | web page; license not checked | active |
 
 ## What the comparison shows
 

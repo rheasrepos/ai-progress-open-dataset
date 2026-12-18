@@ -13,6 +13,7 @@ v0 (2026-10-23): seeded from Epoch AI and validating cleanly.
 - `models.csv`: 3,616 models across domains. 1,410 have a training compute estimate; 213 language models have an ECI score.
 - `evals.csv`: 4,203 benchmark scores over ~45 benchmarks, all normalized to fractions (0 to 1).
 - Not imported: 737 benchmark rows whose model isn't in Epoch's AI Models database, 500 duplicate runs (the first one is kept), and 57 ECI scores with no matching model.
+- 2026-12-18: 18 community rows added by hand for flagship releases from 2026-10-24 to 2026-12-14, each sourced to the lab's own page. No compute yet.
 - To refresh: double-click `fetch-epoch-data.command`, then run `python3 scripts/import_epoch_models.py raw/all_ai_models.csv` and `python3 scripts/import_epoch_benchmarks.py raw/benchmark_data.zip`.
 
 ```
