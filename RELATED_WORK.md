@@ -1,6 +1,6 @@
 # Related work: a meta-analysis
 
-Surveyed 2026-10-23, 2026-11-13, 2026-12-16 and 2026-12-18. The question: does an open, contributable dataset that joins
+Surveyed 2026-10-23, 2026-11-13, 2026-12-16, 2026-12-18 and 2026-12-28. The question: does an open, contributable dataset that joins
 **training compute**, **release date**, and **capability** already exist? Each source below is scored
 on the same dimensions, so the gaps are comparable.
 
@@ -23,6 +23,7 @@ on the same dimensions, so the gaps are comparable.
 | [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) | report figures (countries, compute infrastructure, Arena scores) | not per model on the report page | yes, aggregated | none | public Google Drive folder linked from the report page; format and license not stated | annual |
 | [The Durability Curve](https://durabilitycurve.com/chart) | flagship model (main models from ten labs), with what changed and API prices | no | no | none | says CSV and JSON, no download links found; **no license stated**, so link only, don't import | active, data through 2026-12-15 |
 | [PromptZone AI model releases](https://promptzone.com/ai-model-releases) | model release (dates are first public API availability, mostly via OpenRouter) | no | no | none | web page; license not checked | active |
+| [Distributed Training Tracker](https://distributed-training.accelerate-europe.org) (Accelerate Europe, [launch post](https://acceurope.substack.com/p/introducing-the-distributed-training)) | training run spread across sites (87 runs as of 2026-12-01): who, where, GPU count, interconnect speed, model size | partly: GPU counts, no FLOP total mentioned | not mentioned | none stated | website; CC BY 4.0, quoted source text stays with its rights holders; no download found | active, launched 2026-12-02, weekly updates planned |
 
 ## What the comparison shows
 
