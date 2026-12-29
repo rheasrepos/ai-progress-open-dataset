@@ -15,13 +15,13 @@ Multi-valued cells use `;` (e.g. `Language;Vision`). Numbers may use scientific 
 | release_date | yes | YYYY-MM-DD | Publication or announcement date |
 | training_compute_flop | | number | Total training FLOP |
 | compute_lower_flop / compute_upper_flop | | number | Uncertainty range; the estimate must sit inside it |
-| compute_estimate_method | yes | reported, operation_counting, hardware, benchmark_extrapolation, other, unknown | How the FLOP number was estimated |
+| compute_estimate_method | yes | reported, operation_counting, hardware, benchmark_extrapolation, other, unknown, undisclosed, unchecked | How the FLOP number was estimated |
 | compute_confidence | yes | confident, likely, speculative, unknown | Epoch's confidence labels |
 | compute_notes | | | Working / reasoning behind the estimate |
 | parameters | | number | |
 | training_data_size | | number | Tokens for language models; datapoints otherwise (Epoch's convention) |
-| architecture | yes | dense, moe, other, unknown | Not in Epoch's data, so community-filled |
-| weights | yes | open, open_restricted, api, closed, unknown | |
+| architecture | yes | dense, moe, other, unknown, undisclosed, unchecked | Not in Epoch's data, so community-filled |
+| weights | yes | open, open_restricted, api, closed, unknown, undisclosed, unchecked | |
 | model_stage | yes | base, finetuned, unknown | |
 | base_model | | | Set when finetuned |
 | frontier | | true, false | Epoch's "frontier model" flag |
@@ -31,6 +31,8 @@ Multi-valued cells use `;` (e.g. `Language;Vision`). Numbers may use scientific 
 | contributor | yes | | GitHub handle, or `epoch-ai-import` |
 | date_added | yes | YYYY-MM-DD | |
 | origin | yes | epoch, community | Imported rows are refreshed on re-import; community rows never are |
+
+**undisclosed vs. unchecked (community rows).** Use `undisclosed` when the developer's own pages were checked and they don't publish the fact (for compute: no FLOP figure and no estimate yet). Use `unchecked` when nobody has looked yet. `unknown` is kept for Epoch-imported rows, where it is Epoch's label.
 
 ## data/evals.csv (one row per model × benchmark score)
 
