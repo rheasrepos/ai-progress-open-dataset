@@ -92,6 +92,9 @@ def main(src=None):
     old_epoch = {r["model_id"]: r for r in existing if r["origin"] == "epoch"}
     taken = {r["model_id"] for r in community}
 
+    # data/model_merges.csv: Epoch rows that duplicate another model are dropped (their evals are moved)
+    mp = OUT.parent / "model_merges.csv"
+    merged = {r["duplicate_id"] for r in csv.DictReader(open(mp, encoding="utf-8"))} if mp.exists() else set()
     out, skipped = [], 0
     for e in epoch_rows:
         if not (e.get("Model") or "").strip() or not (e.get("Publication date") or "").strip():
@@ -101,6 +104,7 @@ def main(src=None):
         while row["model_id"] in taken:
             row["model_id"] = f"{base}-{n}"; n += 1
         taken.add(row["model_id"])
+        if row["model_id"] in merged: continue
         if row["model_id"] in old_epoch:
             prev = old_epoch[row["model_id"]]
             for k in COMMUNITY_FIELDS:

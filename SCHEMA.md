@@ -46,6 +46,11 @@ Multi-valued cells use `;` (e.g. `Language;Vision`). Numbers may use scientific 
 | source_url | yes | URL | |
 | notes, contributor, date_added, origin | | | as above (contributor, date_added, origin required) |
 
+## Lookup tables
+
+- `data/model_merges.csv` (`duplicate_id, keep_id, note`): an Epoch row that duplicates another model. The importer drops `duplicate_id` and moves its benchmark scores to `keep_id`. Validation checks the duplicate is gone and the kept row exists.
+- `data/org_parents.csv` (`organization, parent`): the parent company for a lab name, so analyses can group Google Brain, DeepMind and Google Research under Google while `organization` keeps the name Epoch recorded. Labs not listed are their own parent. Validation checks every listed name appears in models.csv.
+
 ## Why it's shaped this way
 
 - **Two tables:** a new benchmark is new rows, not a new column, so contributions don't change the schema.

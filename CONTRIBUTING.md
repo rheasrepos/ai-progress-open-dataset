@@ -6,4 +6,4 @@
 4. Run `python scripts/validate.py` (no installs needed), then open a pull request. CI runs the same check.
 
 Correcting an Epoch-imported row? Email data@epoch.ai too, since re-imports overwrite Epoch rows (except `architecture`, `eci`, `notes`).
-On merge to `main`, the data is published to Hugging Face automatically.
+Once the Hugging Face publishing step is set up (see README, "Publishing"), each merge to `main` also updates the Hugging Face copy.

@@ -29,6 +29,8 @@ def main(src=None):
     models = list(csv.DictReader(open(DATA / "models.csv", encoding="utf-8")))
     by_name = {}
     for m in models: by_name.setdefault(norm(m["model_name"]), m["model_id"])
+    mp = DATA / "model_merges.csv"   # duplicate Epoch models: scores go to the kept row
+    merge = {r["duplicate_id"]: r["keep_id"] for r in csv.DictReader(open(mp, encoding="utf-8"))} if mp.exists() else {}
     version_to_group = {r["model_version"]: r["model_group"] for r in rd("model_metadata.csv") if r["model_version"]}
 
     def match(row):
@@ -52,6 +54,7 @@ def main(src=None):
             try: score = float(r[col]) * scale
             except (KeyError, ValueError): stats["no_score"] += 1; continue
             mid = match(r)
+            mid = merge.get(mid, mid)
             if not mid:
                 stats["unmatched"] += 1; unmatched.add(r.get("Model version") or r.get("Name")); continue
             setting = LIST_SEP.join(x for x in (r.get("Model version", "").strip(),

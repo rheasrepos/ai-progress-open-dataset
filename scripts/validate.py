@@ -69,6 +69,18 @@ def main(data_dir="data"):
                 if float(e["score"]) > 1: errors.append(f"evals.csv:{i} fraction score > 1 (use percent?)")
             except ValueError: pass
 
+    # lookup tables: merged duplicates must be gone and point at a real row; parents name real organizations
+    mp = d / "model_merges.csv"
+    if mp.exists():
+        for i, r in enumerate(csv.DictReader(open(mp, encoding="utf-8")), start=2):
+            if r["duplicate_id"] in ids: errors.append(f"model_merges.csv:{i} {r['duplicate_id']} is still in models.csv")
+            if r["keep_id"] not in ids: errors.append(f"model_merges.csv:{i} keep_id {r['keep_id']} not in models.csv")
+    op = d / "org_parents.csv"
+    if op.exists():
+        orgs = {o for m in models for o in m["organization"].split(LIST_SEP)} if 'LIST_SEP' in globals() else {m["organization"] for m in models}
+        for i, r in enumerate(csv.DictReader(open(op, encoding="utf-8")), start=2):
+            if r["organization"] not in orgs: errors.append(f"org_parents.csv:{i} organization {r['organization']!r} not in models.csv")
+
     for msg in errors[:200]: print("ERROR", msg)
     if len(errors) > 200: print(f"... and {len(errors) - 200} more")
     print(f"{len(models)} models, {len(evals)} evals, {len(errors)} errors")

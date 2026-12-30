@@ -1,0 +1,2 @@
+duplicate_id,keep_id,note
+qwen-3-6-27b,qwen3-6-27b,"Epoch lists Qwen3.6-27B twice (same source page, release dates a day apart); its benchmark scores are moved to the row that names Alibaba"
