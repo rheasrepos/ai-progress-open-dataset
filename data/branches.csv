@@ -1,0 +1,28 @@
+branch,epoch_domain,covers
+Learning methods and efficiency,,"Training methods, architectures and hardware-aware algorithms that make every other branch cheaper"
+Symbolic reasoning and search,,"Theorem provers, expert systems, logic solvers"
+Language,Language,Language models and translation
+Code and computer-use agents,,Writing software and operating a computer (Epoch files these under Language)
+Alignment and interpretability,,"Teaching models what people want, and reading what happens inside them"
+Vision,Vision,"Recognising, detecting and segmenting"
+Image generation,Image generation,Making images
+Video and world simulation,Video,"Making video, and simulating worlds you can act in"
+3D reconstruction,3D modeling,Recovering or making 3D scenes
+Speech,Speech,"Recognition, synthesis and live conversation"
+Music and audio,Audio,"Music, sound and audio compression"
+Multimodal,Multimodal,Models that join language with other inputs
+Games and reinforcement learning,Games,Game play and reinforcement learning
+Robotics,Robotics,Control of physical robots
+Driving,Driving,Self-driving vehicles
+Biology,Biology,"Proteins, genomes and cells"
+Medicine and drug discovery,Medicine,"Diagnosis, screening and drug discovery"
+Brain interfaces and cognition,Psychology,"Decoding speech from the brain, and models of human behaviour"
+Weather and earth,Earth science,"Weather, floods and climate"
+Materials and chemistry,Materials science,Materials discovery and quantum chemistry
+Mathematics,Mathematics,"Proofs, olympiad problems and open conjectures"
+Physics and engineering,,"Fusion control, quantum error correction, physics solvers"
+Astronomy,Astronomy,"Planet finding, survey data, gravitational waves"
+Search and retrieval,Search,Web search and passage retrieval
+Recommendation,Recommendation,Ranking and recommending
+"Forecasting, tables and graphs",,"Time series, spreadsheet-style data and graphs"
+Cybersecurity,Cybersecurity,Finding and fixing software flaws

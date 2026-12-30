@@ -1,6 +1,6 @@
 # Schema
 
-Two linked tables. `scripts/schema.py` is the source of truth; `scripts/validate.py` enforces it.
+Three linked tables. `scripts/schema.py` is the source of truth; `scripts/validate.py` enforces it.
 Multi-valued cells use `;` (e.g. `Language;Vision`). Numbers may use scientific notation (`3.1e23`).
 
 ## data/models.csv (one row per model)
@@ -46,7 +46,31 @@ Multi-valued cells use `;` (e.g. `Language;Vision`). Numbers may use scientific 
 | source_url | yes | URL | |
 | notes, contributor, date_added, origin | | | as above (contributor, date_added, origin required) |
 
+## data/milestones.csv (one row per advance: what improved, over what)
+
+`models.csv` lists models. This table says which advances mattered in each branch of AI and what each one improved on.
+An advance can be a model, a method or a real-world result, so `model_ids` can be empty or name several models.
+
+| Column | Required | Values | Notes |
+|---|---|---|---|
+| milestone_id | yes | lowercase-with-hyphens, unique | Primary key |
+| branch | yes | must exist in branches.csv | |
+| name | yes | | |
+| date | yes | YYYY, YYYY-MM or YYYY-MM-DD | First public date, as exact as the source gives |
+| model_ids | | `;` list, must exist in models.csv | The models involved; the later one first |
+| improvement_type | yes | new_ability, capability, accuracy, efficiency, speed, scale, generality, real_world | `efficiency` rows (same result for less compute, data or steps) are the direct evidence of algorithmic progress |
+| what_improved | yes | | One plain sentence |
+| compared_with | | | What it beat |
+| metric, before, after, better | | number; higher or lower | Leave `before` or `after` empty when the source gives no figure. "(relative)" means only a ratio is known |
+| evidence | yes | peer_reviewed, preprint, independent, developer, secondary | Who stands behind the number. `developer` means the maker's own claim |
+| source_url | yes | URL | |
+| notes, contributor, date_added | | | contributor and date_added required |
+
+**What belongs here:** an advance that changed what a branch could do or what it costs. A new release that only moves up a leaderboard stays in `models.csv`.
+
 ## Lookup tables
+
+- `data/branches.csv` (`branch, epoch_domain, covers`): the branches of AI used in milestones.csv, with the matching Epoch domain where there is one. Validation checks every branch has at least one milestone.
 
 - `data/model_merges.csv` (`duplicate_id, keep_id, note`): an Epoch row that duplicates another model. The importer drops `duplicate_id` and moves its benchmark scores to `keep_id`. Validation checks the duplicate is gone and the kept row exists.
 - `data/org_parents.csv` (`organization, parent`): the parent company for a lab name, so analyses can group Google Brain, DeepMind and Google Research under Google while `organization` keeps the name Epoch recorded. Labs not listed are their own parent. Validation checks every listed name appears in models.csv.
