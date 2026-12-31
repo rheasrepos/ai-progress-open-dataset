@@ -1,4 +1,4 @@
-"""Column definitions for models.csv and evals.csv. Single source of truth:
+"""Column definitions for models.csv, evals.csv and milestones.csv. Single source of truth:
 validate.py, the importers, and SCHEMA.md all follow this file."""
 
 LIST_SEP = ";"  # separator for multi-valued cells (e.g. domain)
@@ -45,6 +45,28 @@ EVALS = [
     ("contributor",  "str",   True,  None),
     ("date_added",   "date",  True,  None),
     ("origin",       "enum",  True,  {"epoch", "community"}),
+]
+
+IMPROVEMENTS = {"new_ability", "capability", "accuracy", "efficiency", "speed", "scale", "generality", "real_world"}
+EVIDENCE = {"peer_reviewed", "preprint", "independent", "developer", "secondary"}
+MILESTONES = [
+    ("milestone_id",     "slug",        True,  None),
+    ("branch",           "str",         True,  None),   # must exist in branches.csv
+    ("name",             "str",         True,  None),
+    ("date",             "partialdate", True,  None),   # YYYY, YYYY-MM or YYYY-MM-DD
+    ("model_ids",        "list",        False, None),   # each must exist in models.csv
+    ("improvement_type", "enum",        True,  IMPROVEMENTS),
+    ("what_improved",    "str",         True,  None),   # one plain sentence
+    ("compared_with",    "str",         False, None),
+    ("metric",           "str",         False, None),   # required when before or after is set
+    ("before",           "signed",      False, None),
+    ("after",            "signed",      False, None),
+    ("better",           "enum",        False, {"higher", "lower"}),
+    ("evidence",         "enum",        True,  EVIDENCE),
+    ("source_url",       "url",         True,  None),
+    ("notes",            "str",         False, None),
+    ("contributor",      "str",         True,  None),
+    ("date_added",       "date",        True,  None),
 ]
 
 def header(cols):

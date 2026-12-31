@@ -16,10 +16,13 @@ v0 (2026-10-23): seeded from Epoch AI and validating cleanly.
 - 2026-12-18: 18 community rows added by hand for flagship releases from 2026-10-24 to 2026-12-14, each sourced to the lab's own page. No compute yet.
 - 2026-12-28: 11 more community rows for releases from 2026-12-01 to 2026-12-26, and the GLM-5.4 row corrected (date, weights, size, architecture). No compute totals disclosed.
 - 2026-12-29: merged a duplicate Epoch row (Qwen3.6-27B appeared twice; listed in `data/model_merges.csv`), leaving 3,644 models. Added `data/org_parents.csv`, which maps lab names to a parent company (e.g. Google Brain and DeepMind to Google) without rewriting the names Epoch recorded. Community rows mark facts a developer doesn't publish as `undisclosed` and facts nobody has checked yet as `unchecked`.
+- 2026-12-30: added `data/milestones.csv`, 111 advances across 27 branches of AI, each with what it improved on and a source, and 32 model rows for landmark models that were missing. Not every new release belongs there: see the rule in SCHEMA.md. `models.csv` now has 3676 models.
 - To refresh: double-click `fetch-epoch-data.command`, then run `python3 scripts/import_epoch_models.py raw/all_ai_models.csv` and `python3 scripts/import_epoch_benchmarks.py raw/benchmark_data.zip`.
 
 ```
 data/models.csv, data/evals.csv   the dataset (see SCHEMA.md)
+data/milestones.csv               what each big advance improved on, by branch of AI
+data/branches.csv                 the branches of AI, matched to Epoch's domains
 scripts/schema.py                 column definitions (source of truth)
 scripts/validate.py               checks every PR (stdlib only)
 scripts/import_epoch_models.py    seeds models.csv from Epoch AI
@@ -49,6 +52,8 @@ Ho says software-progress estimates are uncertain mainly because there isn't eno
 3. A description of when it was released.
 
 He notes that training compute is often unknown and that long-running capability metrics are hard to find, because benchmarks saturate quickly.
+
+`milestones.csv` adds a fourth: what each advance improved on. Its `efficiency` rows (the same result for less compute, data or steps) are direct evidence of algorithmic progress, in every branch and not only language. Where both linked models have a compute estimate, the two tables give the compute ratio.
 
 ## Open questions
 
