@@ -1,6 +1,6 @@
 # AI Progress Open Dataset
 
-An open, community-contributed dataset of AI models for estimating software ("algorithmic") progress. The data lives here on GitHub under CC BY 4.0; a Hugging Face copy is set up and starts publishing once its token is added (see "Publishing" below).
+An open, community-contributed dataset of AI models for estimating software ("algorithmic") progress. The data lives here on GitHub under CC BY 4.0; a [Hugging Face copy](https://huggingface.co/datasets/rheasrepos/ai-progress-open-dataset) is updated on every merge to `main` (see "Publishing" below).
 
 ## Related
 
@@ -41,7 +41,7 @@ Started from a margin note during the NYU AI Safety Association reading, week of
 
 ## Publishing
 
-`.github/workflows/publish.yml` uploads `data/` and the dataset card (`hf/README.md`) to Hugging Face on every merge to `main`. It skips until two repo settings exist: a secret `HF_TOKEN` (a Hugging Face write token) and a variable `HF_DATASET_REPO` (e.g. `rheasrepos/ai-progress-open-dataset`).
+`.github/workflows/publish.yml` uploads `data/` and the dataset card (`hf/README.md`) to Hugging Face when a merge to `main` changes either of them. First published 2026-12-30. It needs two repo settings and skips without them: a secret `HF_TOKEN` (a Hugging Face write token) and a variable `HF_DATASET_REPO` (e.g. `rheasrepos/ai-progress-open-dataset`).
 
 ## Passage it responds to
 

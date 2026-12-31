@@ -50,11 +50,10 @@ EVALS = [
 IMPROVEMENTS = {"new_ability", "capability", "accuracy", "efficiency", "speed", "scale", "generality", "real_world"}
 EVIDENCE = {"peer_reviewed", "preprint", "independent", "developer", "secondary"}
 MILESTONES = [
-    ("milestone_id",     "slug",        True,  None),
-    ("branch",           "str",         True,  None),   # must exist in branches.csv
     ("name",             "str",         True,  None),
+    ("what_it_is",       "str",         True,  None),   # one plain sentence, for someone who has never heard of it
+    ("branch",           "str",         True,  None),   # must exist in branches.csv
     ("date",             "partialdate", True,  None),   # YYYY, YYYY-MM or YYYY-MM-DD
-    ("model_ids",        "list",        False, None),   # each must exist in models.csv
     ("improvement_type", "enum",        True,  IMPROVEMENTS),
     ("what_improved",    "str",         True,  None),   # one plain sentence
     ("compared_with",    "str",         False, None),
@@ -65,6 +64,8 @@ MILESTONES = [
     ("evidence",         "enum",        True,  EVIDENCE),
     ("source_url",       "url",         True,  None),
     ("notes",            "str",         False, None),
+    ("milestone_id",     "slug",        True,  None),
+    ("model_ids",        "list",        False, None),   # each must exist in models.csv
     ("contributor",      "str",         True,  None),
     ("date_added",       "date",        True,  None),
 ]

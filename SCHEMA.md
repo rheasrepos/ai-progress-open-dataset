@@ -53,18 +53,20 @@ An advance can be a model, a method or a real-world result, so `model_ids` can b
 
 | Column | Required | Values | Notes |
 |---|---|---|---|
-| milestone_id | yes | lowercase-with-hyphens, unique | Primary key |
-| branch | yes | must exist in branches.csv | |
 | name | yes | | |
+| what_it_is | yes | | One plain sentence saying what the thing is, for someone who has never heard of it |
+| branch | yes | must exist in branches.csv | |
 | date | yes | YYYY, YYYY-MM or YYYY-MM-DD | First public date, as exact as the source gives |
-| model_ids | | `;` list, must exist in models.csv | The models involved; the later one first |
 | improvement_type | yes | new_ability, capability, accuracy, efficiency, speed, scale, generality, real_world | `efficiency` rows (same result for less compute, data or steps) are the direct evidence of algorithmic progress |
 | what_improved | yes | | One plain sentence |
 | compared_with | | | What it beat |
 | metric, before, after, better | | number; higher or lower | Leave `before` or `after` empty when the source gives no figure. "(relative)" means only a ratio is known |
 | evidence | yes | peer_reviewed, preprint, independent, developer, secondary | Who stands behind the number. `developer` means the maker's own claim |
 | source_url | yes | URL | |
-| notes, contributor, date_added | | | contributor and date_added required |
+| notes | | | |
+| milestone_id | yes | lowercase-with-hyphens, unique | Primary key |
+| model_ids | | `;` list, must exist in models.csv | The models involved; the later one first |
+| contributor, date_added | yes | | |
 
 **What belongs here:** an advance that changed what a branch could do or what it costs. A new release that only moves up a leaderboard stays in `models.csv`.
 
