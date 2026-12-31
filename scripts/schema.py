@@ -51,7 +51,7 @@ IMPROVEMENTS = {"new_ability", "capability", "accuracy", "efficiency", "speed", 
 EVIDENCE = {"peer_reviewed", "preprint", "independent", "developer", "secondary"}
 MILESTONES = [
     ("name",             "str",         True,  None),
-    ("what_it_is",       "str",         True,  None),   # one plain sentence, for someone who has never heard of it
+    ("description",      "str",         True,  None),   # one plain sentence, for someone who has never heard of it
     ("branch",           "str",         True,  None),   # must exist in branches.csv
     ("date",             "partialdate", True,  None),   # YYYY, YYYY-MM or YYYY-MM-DD
     ("improvement_type", "enum",        True,  IMPROVEMENTS),

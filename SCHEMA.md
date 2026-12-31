@@ -54,7 +54,7 @@ An advance can be a model, a method or a real-world result, so `model_ids` can b
 | Column | Required | Values | Notes |
 |---|---|---|---|
 | name | yes | | |
-| what_it_is | yes | | One plain sentence saying what the thing is, for someone who has never heard of it |
+| description | yes | | One plain sentence saying what the thing is, for someone who has never heard of it |
 | branch | yes | must exist in branches.csv | |
 | date | yes | YYYY, YYYY-MM or YYYY-MM-DD | First public date, as exact as the source gives |
 | improvement_type | yes | new_ability, capability, accuracy, efficiency, speed, scale, generality, real_world | `efficiency` rows (same result for less compute, data or steps) are the direct evidence of algorithmic progress |
